@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retainiq"
+version = "0.1.0"
+description = "Retention uplift engine: calibrated churn risk, S/T/X/DR meta-learners, survival-based customer value and profit-optimal targeting validated on randomized campaigns."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Brannon Okada", email = "okadabrannon@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.4", "shap>=0.44", "openpyxl>=3.1"]
+keywords = ["uplift-modeling", "causal-inference", "churn", "meta-learners", "survival-analysis", "customer-retention"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+retainiq = "retainiq.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/okadabrannon/retainiq"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
